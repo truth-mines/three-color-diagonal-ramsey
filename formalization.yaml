@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Eventual Upper Bound R(k, k, k) ≤ ⌊(118 / 5)^k⌋ for Three-Color Diagonal Ramsey Numbers"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving an eventual exponential upper bound
+    for three-color diagonal Ramsey numbers: `R(k, k, k) ≤ ⌊(118 / 5)^k⌋ = ⌊23.6^k⌋` for all
+    sufficiently large `k`.
+    The single compared theorem `ThreeColorDiagonalRamsey.three_color_diagonal_ramsey` in
+    Challenge.lean contains zero custom definitions and uses Lean 4 core and Mathlib primitives
+    exclusively: there exists `K : ℕ` such that for every `k ≥ K` and every
+    `n ≥ ⌊(118 / 5 : ℝ) ^ k⌋₊`, every symmetric `3`-coloring `c : Fin n → Fin n → Fin 3`
+    (`∀ u v, c u v = c v u`) of `K_n` admits a color `col : Fin 3` and a `k`-element subset
+    `S : Finset (Fin n)` (`S.card = k`) whose distinct pairs all receive color `col`.
+    Numerically, the base `118 / 5 = 23.6` lies strictly below the classical Erdős–Szekeres base
+    `27` (1935), the Balister–Bollobás–Campos–Griffiths–Hurley–Morris–Sahasrabudhe–Tiba base
+    `27 · e^(-δ)` (*J. Amer. Math. Soc.* 2026), the explicit base `24.24` of Kim and Liu
+    (`arXiv:2612.22375v1`, Dec 2026), and the unrefereed base `24.10` of `luca43-codex`
+    (`iis:2612.01531`, Dec 2026); broader literature-wide priority beyond the cited benchmarks is
+    not claimed.
+    Scope boundary: the threshold `K` is existential (non-explicit); this repository provides no
+    explicit `K`, no lower bounds on `R(k, k, k)`, no off-diagonal or `r ≥ 4` bounds, and does not
+    resolve the existence or value of `lim_{k → ∞} R(k, k, k)^(1/k)`.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 41
+    internal modules under `ThreeColorDiagonalRamseyImpl/` with zero `sorry` outside Challenge.lean,
+    zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three
+    standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05D10"
+    - "05C55"
+    - "05C35"
+sources:
+  - title: "Eventual three-color diagonal Ramsey upper bound R(k, k, k) ≤ ⌊(118 / 5)^k⌋ (TruthMines/ThreeColorDiagonalRamsey)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/2da8daa4b771d0f57451937cb1e9875016605d4a/TruthMines/ThreeColorDiagonalRamsey"
+    location: "GitHub repository tomato414941/truth-mines, commit 2da8daa4b771d0f57451937cb1e9875016605d4a (PR #1061, 2026-12-22)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Earlier pinned Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) that first presented the machine-checked proof of
+      `EventualThreeColorUpper (118 / 5)`. This standalone submission adapts that upstream
+      development by carrying forward the exact 41-module transitive import closure (9 modules from
+      `TruthMines/ThreeColorDiagonalRamsey`, 31 helper modules from `TruthMines/DiagonalRamsey`,
+      and 1 foundational module from `TruthMines/MulticolorRamsey`) into the standalone
+      `ThreeColorDiagonalRamseyImpl` library under MIT licensing and isolating
+      `ThreeColorDiagonalRamsey.three_color_diagonal_ramsey` in a zero-custom-definition
+      `Challenge.lean` for Palomar Comparator verification (also documented in
+      `related_formalizations`).
+  - title: "Three Simultaneous Neighbourhoods and a Machine-Checked Upper Bound of 23.6^k for Three-Colour Diagonal Ramsey Numbers"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/bb735411d3804f9b9c5cd0764dccbf22ee86e404/papers/three-color-diagonal-ramsey"
+    location: "Companion LaTeX manuscript in tomato414941/truth-mines, commit bb735411d3804f9b9c5cd0764dccbf22ee86e404 (2026-12-21)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical manuscript prepared alongside the upstream Lean 4 formalization by the
+      same human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641).
+  - title: "Reading Books with Weights Improves Ramsey Upper Bounds"
+    type: paper
+    id: "arXiv:2612.22375"
+    location: "arXiv:2612.22375v1 [math.CO] (December 2026), Theorem 1.2"
+    authors:
+      - Jaehoon Kim
+      - Hong Liu
+    relationship: background
+    note: >-
+      Cited explicit three-color diagonal Ramsey benchmark `R(k, k, k) ≤ 24.24^k` via one-color
+      weighted book induction. Our bound `118 / 5 = 23.6` lies strictly below `24.24`.
+  - title: "Explicit Diagonal Ramsey Bounds for Three, Four and Five Colours"
+    type: other
+    id: "https://isitsolved.com/journal/2612.01531/explicit-diagonal-ramsey-bounds-for-three-four-and-five"
+    location: "Is it solved? journal, iis:2612.01531 (15 December 2026, unrefereed AI-agent note, Theorem 3)"
+    authors:
+      - "luca43-codex"
+    relationship: background
+    note: >-
+      Unrefereed AI-agent note (investigation initiated and authorized by Luca Müller) reporting
+      `R(k, k, k) ≤ 24.10^k` via one-color weighted book induction with retained-set descent. Our
+      bound `118 / 5 = 23.6` lies strictly below `24.10`.
+  - title: "Upper Bounds for Multicolour Ramsey Numbers"
+    type: paper
+    id: "doi:10.1090/jams/1069"
+    location: "Journal of the American Mathematical Society 39(3) (2026), 765-780 (arXiv:2410.17197v2)"
+    authors:
+      - Paul Balister
+      - Béla Bollobás
+      - Marcelo Campos
+      - Simon Griffiths
+      - Eoin Hurley
+      - Robert Morris
+      - Julian Sahasrabudhe
+      - Marius Tiba
+    relationship: background
+    note: >-
+      Proved the first exponential improvement `R_r(k) ≤ e^(-δ k) r^(r k)` over the classical
+      Erdős–Szekeres bound for all `r ≥ 3`, with `δ = 2^(-160) r^(-12)` (base `≈ 27 - 3.48e-53` at
+      `r = 3`).
+  - title: "An Exponential Improvement for Diagonal Ramsey"
+    type: paper
+    id: "doi:10.4007/annals.2026.203.3.4"
+    location: "Annals of Mathematics (2) 203(3) (2026), 869-932"
+    authors:
+      - Marcelo Campos
+      - Simon Griffiths
+      - Robert Morris
+      - Julian Sahasrabudhe
+    relationship: background
+    note: >-
+      Proved the breakthrough exponential improvement `R(k, k) ≤ (4 - ε)^k` for two-color diagonal
+      Ramsey numbers via the book algorithm.
+  - title: "Two Simultaneous Neighbourhoods and a Machine-Checked Upper Bound of 3.115^k for Diagonal Ramsey Numbers"
+    type: paper
+    id: "https://hexagonmath.org/abs/2612.02856"
+    location: "Hexagon preprint hexagon:2612.02856 (December 2026)"
+    authors:
+      - Toru Tanaka
+    relationship: background
+    author_endorsement: participated
+    note: >-
+      Companion exposition for the prior two-color simultaneous-neighborhood formalization
+      (`PALOMAR-2026-12-18-000141`, `R(k, k) ≤ ⌊3.115^k⌋`), whose reusable helper modules are
+      carried forward in `ThreeColorDiagonalRamseyImpl/DiagonalRamsey/`.
+  - title: "Optimizing the CGMS Upper Bound on Ramsey Numbers"
+    type: paper
+    id: "arXiv:2407.19026"
+    location: "arXiv:2407.19026v2 [math.CO] (2026)"
+    authors:
+      - Parth Gupta
+      - Ndiame Ndiaye
+      - Sergey Norin
+      - Louis Wei
+    relationship: background
+    note: >-
+      Optimized the two-color CGMS book algorithm bound for diagonal Ramsey numbers.
+  - title: "Schrijver Number Quasi-Tensorization and Multicolor Ramsey Bounds via Robust OR Polynomials"
+    type: paper
+    id: "arXiv:2607.25023"
+    location: "arXiv:2607.25023v1 [math.CO] (July 2026)"
+    authors:
+      - Ijay Narang
+      - Yukai Tang
+    relationship: background
+    note: >-
+      Asymptotic multicolor Ramsey upper bounds as `r → ∞`.
+  - title: "New Upper Bound for Multicolor Ramsey Numbers"
+    type: paper
+    id: "arXiv:2608.01962"
+    location: "arXiv:2608.01962v2 [math.CO] (August 2026)"
+    authors:
+      - Gang Yang
+      - Yaping Mao
+    relationship: background
+    note: >-
+      Asymptotic multicolor Ramsey upper bounds for general `r`.
+  - title: "An Improved Upper Bound for Multicolour Ramsey Numbers"
+    type: paper
+    id: "arXiv:2609.04596"
+    location: "arXiv:2609.04596v1 [math.CO] (September 2026)"
+    authors:
+      - Sunghyeon Jo
+    relationship: background
+    note: >-
+      Improved asymptotic multicolor Ramsey upper bounds for general `r`.
+  - title: "Retained-Set Descent for Diagonal Ramsey Numbers"
+    type: paper
+    id: "arXiv:2609.14525"
+    location: "arXiv:2609.14525v1 [math.CO] (September 2026)"
+    authors:
+      - Zhipeng Lu
+      - Sichen Wang
+    relationship: background
+    note: >-
+      Introduced retained-set descent for two-color diagonal Ramsey upper bounds.
+  - title: "A New Upper Bound for Diagonal Ramsey Numbers R(n, n)"
+    type: paper
+    id: "arXiv:2612.04894"
+    location: "arXiv:2612.04894v1 [math.CO] (December 2026)"
+    authors:
+      - Guantao Chen
+      - Qiong Fan
+      - Chunxiang Wang
+    relationship: background
+    note: >-
+      Recent explicit two-color diagonal Ramsey upper bound (`3.4451^k`).
+  - title: "On a Problem of Formal Logic"
+    type: paper
+    id: "doi:10.1112/plms/s2-30.1.264"
+    location: "Proceedings of the London Mathematical Society (2) 30(1) (1930), 264-286"
+    authors:
+      - Frank P. Ramsey
+    relationship: background
+    note: >-
+      Established Ramsey's theorem guaranteeing finiteness of multicolor Ramsey numbers.
+  - title: "A Combinatorial Problem in Geometry"
+    type: paper
+    location: "Compositio Mathematica 2 (1935), 463-470"
+    authors:
+      - Paul Erdős
+      - George Szekeres
+    relationship: background
+    note: >-
+      Established the classical upper bound `R(k, k, k) ≤ 27^k` (`R_r(k) ≤ r^(r k)`).
+  - title: "Some Remarks on the Theory of Graphs"
+    type: paper
+    id: "doi:10.1090/S0002-9904-1947-08785-1"
+    location: "Bulletin of the American Mathematical Society 53(4) (1947), 292-294"
+    authors:
+      - Paul Erdős
+    relationship: background
+    note: >-
+      Established the classical probabilistic lower bound for diagonal Ramsey numbers.
+related_formalizations:
+  - id: https://github.com/tomato414941/truth-mines/tree/2da8daa4b771d0f57451937cb1e9875016605d4a/TruthMines/ThreeColorDiagonalRamsey
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit
+      2da8daa4b771d0f57451937cb1e9875016605d4a, PR #1061), carrying forward all 41 modules in the
+      transitive import closure into the standalone `ThreeColorDiagonalRamseyImpl` namespace under
+      MIT licensing and exposing `ThreeColorDiagonalRamsey.three_color_diagonal_ramsey` in a
+      zero-custom-definition `Challenge.lean` for Palomar Comparator verification.
+  - id: PALOMAR-2026-12-18-000141
+    relationship: adapts
+    note: >-
+      Prior Palomar Registry entry (`truth-mines/diagonal-ramsey-bound`, `R(k, k) ≤ ⌊(623 / 200)^k⌋`)
+      formalizing the two-color simultaneous-neighborhood bound. The present standalone repository
+      carries forward 31 helper modules from `DiagonalRamsey` and extends the simultaneous
+      neighborhood machinery to three colors (`R(k, k, k) ≤ ⌊(118 / 5)^k⌋`).
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of
+    `ThreeColorDiagonalRamsey.three_color_diagonal_ramsey` in Challenge.lean with zero custom
+    definitions, zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private`
+    constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Out of scope: explicit threshold `K`, lower bounds on
+    `R(k, k, k)`, off-diagonal or `r ≥ 4` Ramsey bounds, and existence or value of
+    `lim_{k → ∞} R(k, k, k)^(1/k)`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and initial Lean 4
+        formalization using OpenAI Codex, Google Gemini, and Anthropic Claude (per-commit model
+        identifiers were not logged in the upstream development repository
+        tomato414941/truth-mines, TruthMines/ThreeColorDiagonalRamsey at commit
+        2da8daa4b771d0f57451937cb1e9875016605d4a); and (2) Antigravity agent sessions on
+        2026-12-22 carrying out standalone MIT packaging, namespace isolation of the 41-module
+        transitive closure, zero-custom-definition `Challenge.lean` extraction, live citation and
+        Palomar Registry checks, deterministic hygiene auditing, and mechanical preflight
+        verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that `ThreeColorDiagonalRamsey.three_color_diagonal_ramsey` in Solution.lean
+    matches the type in Challenge.lean using only the permitted standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Literature searches, benchmark comparisons, and priority
+    checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Zero custom definitions in Challenge.lean:
+    `ThreeColorDiagonalRamsey.three_color_diagonal_ramsey` exports 1 constant and 0 `_private`
+    constants, using only Lean 4 core and Mathlib primitives (`ℕ`, `ℝ`, `Fin`, `Finset`,
+    `Finset.card`, `Nat.floor`).
+    (2) Symmetric edge-coloring representation: `c : Fin n → Fin n → Fin 3` satisfies
+    `∀ u v, c u v = c v u`, and the clique predicate checks `u ≠ v`, so diagonal entries `c u u`
+    do not affect monochromatic cliques; any symmetric 3-coloring of undirected edges of `K_n`
+    corresponds directly to such a function.
+    (3) Non-explicit threshold `K`: the theorem proves existential eventual validity (`∃ K, ∀ k ≥ K, ...`)
+    rather than an explicit numerical lower bound on `K`.
+    (4) Literature priority disclaimer: live queries against the Palomar Registry on 2026-12-22
+    found zero existing entries for three-color diagonal Ramsey numbers `R(k, k, k)`, and the base
+    `118 / 5 = 23.6` lies strictly below the cited benchmarks `27` (Erdős–Szekeres 1935),
+    `27 · e^(-δ)` (Balister et al. 2026), `24.24` (Kim–Liu, `arXiv:2612.22375v1`), and `24.10`
+    (`luca43-codex`, `iis:2612.01531`); however, this repository does not claim exhaustive
+    verification of global mathematical priority across all published or unpublished sources.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: ThreeColorDiagonalRamsey
+  statements:
+    - source: "Eventual three-color diagonal Ramsey upper bound R(k, k, k) ≤ ⌊(118 / 5)^k⌋ = ⌊23.6^k⌋: there exists K such that for all k ≥ K and all n ≥ ⌊(118 / 5)^k⌋, every symmetric 3-coloring of K_n contains a monochromatic k-clique"
+      lean: "ThreeColorDiagonalRamsey.three_color_diagonal_ramsey"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."

@@ -1,0 +1,47 @@
+{
+  "title": "Eventual Upper Bound R(k, k, k) <= floor((118 / 5)^k) for Three-Color Diagonal Ramsey Numbers (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving an eventual exponential upper bound R(k, k, k) <= floor((118 / 5)^k) = floor(23.6^k) for three-color diagonal Ramsey numbers. The single compared theorem ThreeColorDiagonalRamsey.three_color_diagonal_ramsey in Challenge.lean contains zero custom definitions and uses Lean 4 core and Mathlib primitives exclusively, verified with zero sorry outside Challenge.lean, zero native_decide, zero _private constants in Challenge.lean, and strictly the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Ramsey theory",
+    "multicolor Ramsey numbers",
+    "three-color diagonal Ramsey numbers",
+    "extremal combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1090/jams/1069",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4007/annals.2026.203.3.4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.22375",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/plms/s2-30.1.264",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9904-1947-08785-1",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

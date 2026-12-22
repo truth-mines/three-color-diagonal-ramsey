@@ -1,0 +1,3 @@
+module
+
+public import ThreeColorDiagonalRamseyImpl.ThreeColorDiagonalRamsey.Main
